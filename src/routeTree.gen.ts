@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GameLoaderRouteImport } from './routes/game-loader'
 import { Route as ApiPublicGameClientRouteImport } from './routes/api/public/game-client'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GameLoaderRoute = GameLoaderRouteImport.update({
+  id: '/game-loader',
+  path: '/game-loader',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicGameClientRoute = ApiPublicGameClientRouteImport.update({
@@ -25,27 +31,31 @@ const ApiPublicGameClientRoute = ApiPublicGameClientRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/game-loader': typeof GameLoaderRoute
   '/api/public/game-client': typeof ApiPublicGameClientRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/game-loader': typeof GameLoaderRoute
   '/api/public/game-client': typeof ApiPublicGameClientRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/game-loader': typeof GameLoaderRoute
   '/api/public/game-client': typeof ApiPublicGameClientRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/public/game-client'
+  fullPaths: '/' | '/game-loader' | '/api/public/game-client'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/public/game-client'
-  id: '__root__' | '/' | '/api/public/game-client'
+  to: '/' | '/game-loader' | '/api/public/game-client'
+  id: '__root__' | '/' | '/game-loader' | '/api/public/game-client'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GameLoaderRoute: typeof GameLoaderRoute
   ApiPublicGameClientRoute: typeof ApiPublicGameClientRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/game-loader': {
+      id: '/game-loader'
+      path: '/game-loader'
+      fullPath: '/game-loader'
+      preLoaderRoute: typeof GameLoaderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/game-client': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GameLoaderRoute: GameLoaderRoute,
   ApiPublicGameClientRoute: ApiPublicGameClientRoute,
 }
 export const routeTree = rootRouteImport

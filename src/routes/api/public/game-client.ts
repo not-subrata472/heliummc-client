@@ -2,20 +2,33 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const GAME_FILE_ID = "18jvDHQXPMpECeRwNiQPDv4eNr5LOo_9S";
 const GAME_FILE_URL = `https://connector-gateway.lovable.dev/google_drive/drive/v3/files/${GAME_FILE_ID}?alt=media`;
+const RANGE_PATTERN = /^bytes=\d*-\d*$/u;
+const FORWARDED_HEADERS = [
+  "accept-ranges",
+  "content-length",
+  "content-range",
+  "etag",
+  "last-modified",
+];
+
+const readCredential = (name: string): string | null => {
+  const value = process.env[name];
+
+  if (value === undefined || value.length === 0) {
+    return null;
+  }
+
+  return value;
+};
 
 export const Route = createFileRoute("/api/public/game-client")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const lovableApiKey = process.env["LOVABLE_API_KEY"];
-        const driveApiKey = process.env["GOOGLE_DRIVE_API_KEY"];
+        const lovableApiKey = readCredential("LOVABLE_API_KEY");
+        const driveApiKey = readCredential("GOOGLE_DRIVE_API_KEY");
 
-        if (
-          typeof lovableApiKey !== "string" ||
-          lovableApiKey.length === 0 ||
-          typeof driveApiKey !== "string" ||
-          driveApiKey.length === 0
-        ) {
+        if (lovableApiKey === null || driveApiKey === null) {
           return new Response("The game file connection is unavailable.", {
             status: 503,
           });
@@ -26,8 +39,9 @@ export const Route = createFileRoute("/api/public/game-client")({
           "X-Connection-Api-Key": driveApiKey,
         });
         const range = request.headers.get("range");
+        const isRanged = range !== null && RANGE_PATTERN.test(range);
 
-        if (range !== null && /^bytes=\d*-\d*$/.test(range)) {
+        if (isRanged && range !== null) {
           requestHeaders.set("Range", range);
         }
 
@@ -37,24 +51,20 @@ export const Route = createFileRoute("/api/public/game-client")({
 
         if (!upstream.ok) {
           const errorBody = await upstream.text();
+
           return new Response(errorBody, {
             status: upstream.status,
             headers: {
               "Content-Type":
-                upstream.headers.get("content-type") ?? "text/plain; charset=utf-8",
+                upstream.headers.get("content-type") ??
+                "text/plain; charset=utf-8",
             },
           });
         }
 
         const responseHeaders = new Headers();
 
-        for (const headerName of [
-          "accept-ranges",
-          "content-length",
-          "content-range",
-          "etag",
-          "last-modified",
-        ]) {
+        for (const headerName of FORWARDED_HEADERS) {
           const value = upstream.headers.get(headerName);
 
           if (value !== null) {
@@ -62,7 +72,12 @@ export const Route = createFileRoute("/api/public/game-client")({
           }
         }
 
-        responseHeaders.set("Content-Type", "text/html; charset=utf-8");
+        // A ranged slice is reassembled by the loader page, so its bytes must stay
+        // exact: the dev server appends a live-reload tag to HTML responses.
+        responseHeaders.set(
+          "Content-Type",
+          isRanged ? "application/octet-stream" : "text/html; charset=utf-8",
+        );
         responseHeaders.set(
           "Content-Disposition",
           'inline; filename="HeliumMC-Client.html"',

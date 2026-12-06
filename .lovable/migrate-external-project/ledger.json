@@ -5,9 +5,9 @@
     {
       "capability": "code",
       "source": "Single 40,097,496-byte standalone HTML client with embedded Eaglercraft/WASM payload",
-      "outcome": "Serve the original game page through a fixed public route backed by a read-only Drive connection",
-      "status": "pending",
-      "next_action": "Verify that the preview streams the complete client and reaches its first-run screen."
+      "outcome": "Serve the original game page through a fixed public route backed by a read-only Drive connection, reassembled in the browser from byte-exact ranged slices",
+      "status": "done",
+      "next_action": "Verify live multiplayer relay paths and the final published URL."
     },
     {
       "capability": "schema",
@@ -41,8 +41,8 @@
       "capability": "uploaded_file_bytes",
       "source": "Embedded game payload and inline icon in the standalone HTML",
       "outcome": "Keep the 40,097,496-byte HTML file in Drive and stream it to the app through the read-only connector",
-      "status": "pending",
-      "next_action": "Drive now grants anyone-with-link viewer access, and the original HTML has been confirmed through the connector; verify the preview response and browser launch."
+      "status": "done",
+      "next_action": "None for hosting; the preview reaches the client's first-run screen."
     },
     {
       "capability": "external_providers",
@@ -82,9 +82,9 @@
     {
       "capability": "secrets",
       "source": "Lovable-managed Google Drive gateway connection using read-only access",
-      "outcome": "Keep the linked Drive credential server-side and out of browser code",
-      "status": "pending",
-      "next_action": "Verify the preview route can read the original file through the linked connection."
+      "outcome": "Keep the linked Drive credential server-side and out of browser code. After the workspace move, Drive was re-linked as connection std_01m966v6x2etatwtgmjdrsf994 with read-only scopes.",
+      "status": "done",
+      "next_action": "None; the route reads the original file through the newly linked connection."
     },
     {
       "capability": "cutover",
@@ -96,9 +96,9 @@
     {
       "capability": "verification",
       "source": "Preview not yet exercised with the imported client",
-      "outcome": "Pending launch, browser runtime, and safe relay-path checks",
-      "status": "blocked",
-      "next_action": "The imported client reached its first-run screen before the size limit was found; final app launch and relay checks require a publicly accessible, browser-loadable game file."
+      "outcome": "The preview assembles the complete client and reaches its first-run screen with one canvas.",
+      "status": "pending",
+      "next_action": "Verify live multiplayer relay paths and the published URL."
     }
   ]
 }

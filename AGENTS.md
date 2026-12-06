@@ -57,4 +57,4 @@ them unused.
 
 ## Game file delivery
 
-Serve the oversized standalone client through a fixed, read-only public route backed by the linked Drive connector; do not commit the game payload because it exceeds the repository file limit.
+Serve the oversized standalone client through a fixed, read-only public route backed by the linked Drive connector; do not commit the game payload because it exceeds the repository file limit. The dev server cannot stream the whole 40 MB response, so a loader page fetches ranged slices and opens the reassembled document as a blob; serve those slices as octet-stream so the dev server's HTML injection cannot corrupt them.

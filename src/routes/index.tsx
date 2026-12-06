@@ -28,7 +28,7 @@ function Index() {
     <main className="game-shell" aria-label="HeliumMC Client">
       <iframe
         className="game-frame"
-        src="/api/public/game-client"
+        src="/game-loader"
         title="HeliumMC Client"
         allow="fullscreen; gamepad; pointer-lock; clipboard-read; clipboard-write"
         allowFullScreen
