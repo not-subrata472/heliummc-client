@@ -5,9 +5,9 @@
     {
       "capability": "code",
       "source": "Single 40,097,496-byte standalone HTML client with embedded Eaglercraft/WASM payload",
-      "outcome": "Recreate the root experience in TanStack Start and retain the original game payload as a static app asset",
-      "status": "blocked",
-      "next_action": "The root page explains the hosting requirement; the Drive file is currently private, so make it accessible to anyone with its link and verify that Drive serves the raw HTML."
+      "outcome": "Serve the original game page through a fixed public route backed by a read-only Drive connection",
+      "status": "pending",
+      "next_action": "Verify that the preview streams the complete client and reaches its first-run screen."
     },
     {
       "capability": "schema",
@@ -40,9 +40,9 @@
     {
       "capability": "uploaded_file_bytes",
       "source": "Embedded game payload and inline icon in the standalone HTML",
-      "outcome": "Preserve the complete reviewed HTML file in the app's static files",
-      "status": "blocked",
-      "next_action": "The 40,097,496-byte file is available in Drive but only its owner can access it. Set this file to Anyone with the link — Viewer; the current Drive access cannot change sharing settings. Then verify that the public link serves raw HTML."
+      "outcome": "Keep the 40,097,496-byte HTML file in Drive and stream it to the app through the read-only connector",
+      "status": "pending",
+      "next_action": "Drive now grants anyone-with-link viewer access, and the original HTML has been confirmed through the connector; verify the preview response and browser launch."
     },
     {
       "capability": "external_providers",
@@ -81,10 +81,10 @@
     },
     {
       "capability": "secrets",
-      "source": "No environment-variable requirements or app-owned credentials detected",
-      "outcome": "No secrets needed for the client migration",
-      "status": "not_applicable",
-      "next_action": "None"
+      "source": "Lovable-managed Google Drive gateway connection using read-only access",
+      "outcome": "Keep the linked Drive credential server-side and out of browser code",
+      "status": "pending",
+      "next_action": "Verify the preview route can read the original file through the linked connection."
     },
     {
       "capability": "cutover",

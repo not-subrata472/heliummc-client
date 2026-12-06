@@ -54,3 +54,7 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Game file delivery
+
+Serve the oversized standalone client through a fixed, read-only public route backed by the linked Drive connector; do not commit the game payload because it exceeds the repository file limit.

@@ -159,51 +159,18 @@
 }
 
 @layer components {
-  .migration-shell {
-    display: grid;
-    place-items: center;
+  .game-shell {
     width: 100%;
     height: 100vh;
     height: 100dvh;
-    padding: 2rem;
-    overflow: auto;
+    overflow: hidden;
     background-color: var(--color-background);
   }
 
-  .migration-content {
-    display: grid;
-    justify-items: center;
-    gap: 1.25rem;
-    width: min(100%, 38rem);
-    text-align: center;
-  }
-
-  .migration-symbol {
-    width: 3rem;
-    height: 3rem;
-    color: var(--color-primary);
-  }
-
-  .migration-title {
-    margin: 0;
-    color: var(--color-foreground);
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  .migration-message {
-    margin: 0;
-    color: var(--color-foreground);
-    font-size: 1.25rem;
-    line-height: 1.5;
-  }
-
-  .migration-note {
-    max-width: 34rem;
-    margin: 0;
-    color: var(--color-muted-foreground);
-    font-size: 1rem;
-    line-height: 1.6;
+  .game-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 }
