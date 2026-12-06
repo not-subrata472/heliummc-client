@@ -1,0 +1,104 @@
+{
+  "source": "code archive",
+  "source_name": "HeliumMC Client",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Single 40,097,496-byte standalone HTML client with embedded Eaglercraft/WASM payload",
+      "outcome": "Recreate the root experience in TanStack Start and retain the original game payload as a static app asset",
+      "status": "blocked",
+      "next_action": "The root page now explains the hosting requirement; it cannot launch the source client until a durable public file URL is available."
+    },
+    {
+      "capability": "schema",
+      "source": "No application schema or database provider detected",
+      "outcome": "No Cloud schema required for this client-only migration",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "records",
+      "source": "The client names a browser-local world store ('worlds'); no world export or external record store was attached",
+      "outcome": "Game worlds are not included in the archive and are not migrated by this source-only import",
+      "status": "pending",
+      "next_action": "No browser-saved worlds were included; request world backups only if the user needs them transferred."
+    },
+    {
+      "capability": "auth_identities",
+      "source": "No sign-in or user identity provider detected",
+      "outcome": "No account migration required",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "authorization",
+      "source": "No app roles or access rules detected",
+      "outcome": "No authorization migration required",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "uploaded_file_bytes",
+      "source": "Embedded game payload and inline icon in the standalone HTML",
+      "outcome": "Preserve the complete reviewed HTML file in the app's static files",
+      "status": "blocked",
+      "next_action": "The original file remains intact in the uploaded archive and a temporary recovery copy; the 38.2 MiB file exceeds the 10 MiB Git limit and HTML source is not eligible for Lovable Assets."
+    },
+    {
+      "capability": "external_providers",
+      "source": "WebSocket game relays: relay.deev.is, relay.lax1dude.net, relay.shhnowisnottheti.me",
+      "outcome": "Retain all three relay addresses and the original randomized primary-relay selection",
+      "status": "pending",
+      "next_action": "The three source relay addresses are documented; verify live multiplayer after the client is hosted."
+    },
+    {
+      "capability": "public_endpoints",
+      "source": "No app-owned public HTTP endpoints detected",
+      "outcome": "No endpoint migration required",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "callbacks",
+      "source": "No OAuth or provider callbacks detected",
+      "outcome": "No callback migration required",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "webhooks",
+      "source": "No webhooks detected",
+      "outcome": "No webhook migration required",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "schedules",
+      "source": "No scheduled jobs detected",
+      "outcome": "No schedule migration required",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "secrets",
+      "source": "No environment-variable requirements or app-owned credentials detected",
+      "outcome": "No secrets needed for the client migration",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "cutover",
+      "source": "No prior production URL or deployment settings were supplied",
+      "outcome": "Preview cutover can be verified; production domain cutover remains unspecified",
+      "status": "pending",
+      "next_action": "No prior production URL was supplied; verify the final published URL after the client file is hosted."
+    },
+    {
+      "capability": "verification",
+      "source": "Preview not yet exercised with the imported client",
+      "outcome": "Pending launch, browser runtime, and safe relay-path checks",
+      "status": "blocked",
+      "next_action": "The imported client reached its first-run screen before the size limit was found; final app launch and relay checks require durable hosting."
+    }
+  ]
+}

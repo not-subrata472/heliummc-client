@@ -1,23 +1,45 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Gamepad2 } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "HeliumMC Client — Minecraft 1.8 in your browser" },
+      {
+        name: "description",
+        content: "Launch the HeliumMC browser client and play Minecraft 1.8.",
+      },
+      {
+        property: "og:title",
+        content: "HeliumMC Client — Minecraft 1.8 in your browser",
+      },
+      {
+        property: "og:description",
+        content: "Launch the HeliumMC browser client and play Minecraft 1.8.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="migration-shell">
+      <section className="migration-content" aria-labelledby="migration-title">
+        <Gamepad2 className="migration-symbol" aria-hidden="true" />
+        <h1 className="migration-title" id="migration-title">
+          HeliumMC Client
+        </h1>
+        <p className="migration-message">
+          The game file is too large to keep with this app.
+        </p>
+        <p className="migration-note">
+          Share a permanent public link to the original game file, and I can
+          finish connecting it here.
+        </p>
+      </section>
+    </main>
   );
 }
