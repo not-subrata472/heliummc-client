@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 const GAME_URL = "/api/public/game-client";
-const CHUNK_SIZE = 4 * 1024 * 1024;
+const CHUNK_SIZE = 4_500_000;
 
 type ChunkRange = {
   from: number;
@@ -30,16 +30,26 @@ export const Route = createFileRoute("/game-loader")({
   component: GameLoader,
 });
 
-const readTotalSize = async (signal: AbortSignal): Promise<number> => {
+const requestChunk = async (
+  start: number,
+  end: number,
+  signal: AbortSignal,
+): Promise<Response> => {
   const response = await fetch(GAME_URL, {
-    headers: { Range: "bytes=0-0" },
+    headers: { Range: `bytes=${start}-${end}` },
     signal,
   });
 
   if (!response.ok) {
-    throw new Error(`The game file could not be opened (${response.status}).`);
+    throw new Error(
+      `A piece of the game file failed to load (${response.status}).`,
+    );
   }
 
+  return response;
+};
+
+const readTotalSize = (response: Response): number => {
   const contentRange = response.headers.get("content-range");
 
   if (contentRange === null) {
@@ -56,21 +66,10 @@ const readTotalSize = async (signal: AbortSignal): Promise<number> => {
 };
 
 const readChunk = async (
+  response: Response,
   start: number,
   end: number,
-  signal: AbortSignal,
 ): Promise<ArrayBuffer> => {
-  const response = await fetch(GAME_URL, {
-    headers: { Range: `bytes=${start}-${end}` },
-    signal,
-  });
-
-  if (!response.ok) {
-    throw new Error(
-      `A piece of the game file failed to load (${response.status}).`,
-    );
-  }
-
   const chunk = await response.arrayBuffer();
 
   if (chunk.byteLength !== end - start + 1) {
@@ -101,13 +100,26 @@ function GameLoader(): React.JSX.Element {
 
     const start = async (): Promise<void> => {
       try {
-        const total = await readTotalSize(controller.signal);
+        const firstResponse = await requestChunk(
+          0,
+          CHUNK_SIZE - 1,
+          controller.signal,
+        );
+        const total = readTotalSize(firstResponse);
         const pieces = await Promise.all(
           buildRanges(total).map(async (range) => {
+            const response =
+              range.from === 0
+                ? firstResponse
+                : await requestChunk(
+                    range.from,
+                    range.to,
+                    controller.signal,
+                  );
             const piece = await readChunk(
+              response,
               range.from,
               range.to,
-              controller.signal,
             );
 
             loaded += range.to - range.from + 1;
