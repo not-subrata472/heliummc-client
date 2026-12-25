@@ -183,24 +183,6 @@
     padding: 2rem;
   }
 
-  .game-loader-title {
-    color: var(--color-foreground);
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
-
-  .game-loader-bar {
-    background-color: var(--color-muted);
-    height: 0.5rem;
-    overflow: hidden;
-    width: min(24rem, 80vw);
-  }
-
-  .game-loader-fill {
-    background-color: var(--color-primary);
-    height: 100%;
-  }
-
   .game-loader-status {
     color: var(--color-muted-foreground);
   }

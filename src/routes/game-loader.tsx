@@ -12,16 +12,16 @@ type ChunkRange = {
 export const Route = createFileRoute("/game-loader")({
   head: () => ({
     meta: [
-      { title: "HeliumMC Client — loading the game" },
+      { title: "HeliumMC Client — Minecraft 1.8 in your browser" },
       {
         name: "description",
         content:
-          "HeliumMC Client assembles the browser build of Minecraft 1.8 before it starts.",
+          "Launch the HeliumMC browser client and play Minecraft 1.8.",
       },
       { property: "og:title", content: "HeliumMC Client — Minecraft 1.8" },
       {
         property: "og:description",
-        content: "The HeliumMC browser client is preparing to launch.",
+        content: "Launch the HeliumMC browser client and play Minecraft 1.8.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -89,14 +89,12 @@ const buildRanges = (total: number): Array<ChunkRange> => {
   return ranges;
 };
 
-function GameLoader(): React.JSX.Element {
-  const [percent, setPercent] = useState(0);
+function GameLoader(): React.JSX.Element | null {
   const [failure, setFailure] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    let loaded = 0;
 
     const start = async (): Promise<void> => {
       try {
@@ -121,12 +119,6 @@ function GameLoader(): React.JSX.Element {
               range.from,
               range.to,
             );
-
-            loaded += range.to - range.from + 1;
-
-            if (active) {
-              setPercent(Math.round((loaded / total) * 100));
-            }
 
             return piece;
           }),
@@ -158,29 +150,15 @@ function GameLoader(): React.JSX.Element {
     };
   }, []);
 
+  if (failure === null) {
+    return null;
+  }
+
   return (
-    <main
-      className="game-shell game-loader"
-      aria-label="HeliumMC Client loading"
-    >
-      {failure === null ? (
-        <>
-          <p className="game-loader-title">HeliumMC Client</p>
-          <div
-            aria-label={`Loading the game, ${percent} percent`}
-            aria-valuemax={100}
-            aria-valuemin={0}
-            aria-valuenow={percent}
-            className="game-loader-bar"
-            role="progressbar"
-          >
-            <div className="game-loader-fill" style={{ width: `${percent}%` }} />
-          </div>
-          <p className="game-loader-status">Loading the game — {percent}%</p>
-        </>
-      ) : (
-        <p className="game-loader-status">{failure}</p>
-      )}
+    <main className="game-shell game-loader" aria-label="HeliumMC Client error">
+      <p className="game-loader-status" role="alert">
+        {failure}
+      </p>
     </main>
   );
 }
