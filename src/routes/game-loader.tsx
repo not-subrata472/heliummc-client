@@ -150,15 +150,30 @@ function GameLoader(): React.JSX.Element | null {
     };
   }, []);
 
-  if (failure === null) {
-    return null;
+  if (failure !== null) {
+    return (
+      <main className="game-shell game-loader" aria-label="HeliumMC Client error">
+        <p className="game-loader-status" role="alert">
+          {failure}
+        </p>
+      </main>
+    );
   }
 
   return (
-    <main className="game-shell game-loader" aria-label="HeliumMC Client error">
-      <p className="game-loader-status" role="alert">
-        {failure}
-      </p>
+    <main className="game-shell game-loader" aria-label="HeliumMC Client loading">
+      <section className="game-loader-card" role="status" aria-live="polite">
+        <span className="game-loader-kicker">HELIUMMC CLIENT</span>
+        <p className="game-loader-title">
+          Please Wait
+          <span className="game-loader-dots" aria-hidden="true">
+            <span>.</span>
+            <span>.</span>
+            <span>.</span>
+          </span>
+        </p>
+        <p className="game-loader-caption">Preparing your game</p>
+      </section>
     </main>
   );
 }
