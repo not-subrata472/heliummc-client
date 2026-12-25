@@ -162,8 +162,7 @@ function GameLoader(): React.JSX.Element | null {
 
   return (
     <main className="game-shell game-loader" aria-label="HeliumMC Client loading">
-      <section className="game-loader-card" role="status" aria-live="polite">
-        <span className="game-loader-kicker">HELIUMMC CLIENT</span>
+      <section className="game-loader-content" role="status" aria-live="polite">
         <p className="game-loader-title">
           Please Wait
           <span className="game-loader-dots" aria-hidden="true">
@@ -172,7 +171,6 @@ function GameLoader(): React.JSX.Element | null {
             <span>.</span>
           </span>
         </p>
-        <p className="game-loader-caption">Preparing your game</p>
       </section>
     </main>
   );

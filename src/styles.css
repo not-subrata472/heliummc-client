@@ -179,59 +179,22 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 1rem;
     padding: 2rem;
-    isolation: isolate;
-    position: relative;
-    background:
-      radial-gradient(ellipse at 50% 46%, oklch(0.25 0.11 264 / 0.58), transparent 52%),
-      linear-gradient(145deg, oklch(0.12 0.06 265), oklch(0.16 0.075 265) 55%, oklch(0.105 0.07 265));
+    background-color: var(--color-background);
   }
 
-  .game-loader::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background-image:
-      linear-gradient(oklch(0.96 0.025 95 / 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(0.96 0.025 95 / 0.025) 1px, transparent 1px);
-    background-size: 4rem 4rem;
-    content: "";
-    mask-image: radial-gradient(ellipse at center, black 0%, transparent 76%);
-    pointer-events: none;
-  }
-
-  .game-loader-card {
-    align-items: center;
-    background: linear-gradient(145deg, oklch(0.22 0.075 263 / 0.88), oklch(0.17 0.075 265 / 0.94));
-    backdrop-filter: blur(18px);
-    border: 1px solid oklch(0.8 0.12 185 / 0.2);
-    border-radius: 1.5rem;
-    box-shadow:
-      0 28px 90px oklch(0.06 0.05 265 / 0.62),
-      inset 0 1px 0 oklch(0.96 0.025 95 / 0.08);
+  .game-loader-content {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    max-width: 24rem;
-    padding: 2.75rem 2rem;
-    position: relative;
     text-align: center;
-    width: 100%;
-  }
-
-  .game-loader-kicker {
-    color: var(--color-primary);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
+    width: fit-content;
   }
 
   .game-loader-title {
     color: var(--color-foreground);
-    font-size: clamp(1.7rem, 5vw, 2rem);
-    font-weight: 650;
-    letter-spacing: -0.035em;
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    font-weight: 550;
+    letter-spacing: -0.02em;
     line-height: 1.1;
     margin: 0;
   }
@@ -239,7 +202,7 @@
   .game-loader-dots span {
     animation: game-loader-dot 1.2s ease-in-out infinite;
     display: inline-block;
-    opacity: 0.22;
+    opacity: 0.18;
   }
 
   .game-loader-dots span:nth-child(2) {
@@ -250,24 +213,15 @@
     animation-delay: 0.36s;
   }
 
-  .game-loader-caption {
-    color: var(--color-muted-foreground);
-    font-size: 0.9rem;
-    letter-spacing: 0.01em;
-    margin: 0;
-  }
-
   @keyframes game-loader-dot {
     0%,
     100% {
-      opacity: 0.22;
-      transform: translateY(0);
+      opacity: 0.18;
     }
 
     30%,
     55% {
       opacity: 1;
-      transform: translateY(-0.1em);
     }
   }
 
@@ -275,7 +229,6 @@
     .game-loader-dots span {
       animation: none;
       opacity: 1;
-      transform: none;
     }
   }
 
