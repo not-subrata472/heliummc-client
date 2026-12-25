@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const GAME_FILE_ID = "1NcJW_ZcJkaocRaKqpEe_MAaSn1Mr9SXh";
+const GAME_FILE_ID = "1EpTJeViv67J4QAJwbMNVIlP8Ufh7N0F_";
 const GAME_FILE_URL = `https://connector-gateway.lovable.dev/google_drive/drive/v3/files/${GAME_FILE_ID}?alt=media`;
 const RANGE_PATTERN = /^bytes=\d*-\d*$/u;
 const FORWARDED_HEADERS = [
